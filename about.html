@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pet Parivvar – About Us</title>
+  <link rel="stylesheet" href="base.css"><link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css"><link rel="stylesheet" href="chatbot.css">
+  <link rel="stylesheet" href="preloader.css">
+</head>
+<body>
+  <!-- Futuristic Preloader -->
+  <div id="preloader">
+    <div class="loader-box">
+      <div class="loader-circle"></div>
+      <h2>Booting Pet Parivvar...</h2>
+      <div class="progress-bar"><span></span></div>
+      <p class="loading-text">Initializing modules...</p>
+    </div>
+  </div>
+  <script>
+  window.addEventListener('load', function(){
+    let preloader = document.getElementById("preloader");
+    preloader.style.opacity = "0";
+    setTimeout(() => {
+      preloader.style.visibility = "hidden";
+    }, 800); // wait for fade-out
+  });
+  </script>
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><div class="logo">🐾</div><div>Pet Parivvar</div></a>
+      <div class="nav-links">
+        <a href="pharmacy.html">Pharmacy</a><a href="grooming.html">Grooming & Accessories</a>
+        <a href="toys.html">Toys</a><a href="consult.html">Consult a Doctor</a><a href="about.html">About Us</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <h1>About Us</h1>
+      <p>We blend compassionate care with futuristic UX.</p>
+    </section>
+    <section class="grid">
+      <article class="card large">
+        <div class="art"></div>
+        <h3>Our mission</h3>
+        <p>Healthy pets, happy humans — with tech that feels like magic.</p>
+      </article>
+      <article class="card">
+        <div class="art"></div>
+        <h3>Clinics</h3>
+        <p>5 centers across the city. Home visits available.</p>
+      </article>
+      <article class="card">
+        <div class="art"></div>
+        <h3>Careers</h3>
+        <p>Join our team of vets, groomers and engineers.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Pet Parivvar</footer>
+
+  <button class="bot-toggle" id="botToggle">💬 Ask Pet Parivvar AI</button>
+  <section class="bot" id="bot">
+    <header><strong>Pet Parivvar AI Assistant</strong><button id="closeBot" class="tag">✕</button></header>
+    <div class="msgs" id="msgs"></div>
+    <div class="input">
+      <button class="history-btn" id="historyBtn" title="Chat History">📚</button>
+      <button class="voice-btn" id="voiceBtn" title="Voice Input">🎤</button>
+      <input id="botInput" placeholder="Ask anything…"/>
+      <button id="botSend">Send</button>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+  <script src="chatbot.js"></script>
+</body>
+</html>

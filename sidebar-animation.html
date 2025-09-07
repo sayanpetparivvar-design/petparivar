@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet Parivvar - Sticky Sidebar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #2d1b69 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 300px;
+      height: 100vh;
+      padding: 20px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow-y: auto;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb {
+      background: rgba(120, 219, 255, 0.5);
+      border-radius: 2px;
+    }
+
+    .sidebar-block {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 24px;
+      position: relative;
+      cursor: pointer;
+      transform: translateX(-120%);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      will-change: transform, opacity, box-shadow;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar-block::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(120, 219, 255, 0.1), rgba(255, 119, 198, 0.1));
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .sidebar-block.slide-in {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .sidebar-block:hover {
+      transform: translateX(0) scale(1.05);
+      box-shadow: 0 0 40px rgba(120, 219, 255, 0.4), 0 16px 48px rgba(0, 0, 0, 0.4);
+      border-color: rgba(120, 219, 255, 0.6);
+    }
+
+    .sidebar-block:hover::before {
+      opacity: 1;
+    }
+
+    .block-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #78dbff, #ff77c6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .sidebar-block:hover .block-icon {
+      transform: rotate(8deg) scale(1.1);
+    }
+
+    .block-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .block-description {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .block-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #78dbff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .block-link:hover {
+      color: #ff77c6;
+      transform: translateX(4px);
+    }
+
+    .block-link::after {
+      content: '→';
+      transition: transform 0.3s ease;
+    }
+
+    .block-link:hover::after {
+      transform: translateX(4px);
+    }
+
+    .content {
+      margin-left: 300px;
+      padding: 40px;
+      flex: 1;
+      min-height: 200vh;
+    }
+
+    .content-section {
+      max-width: 800px;
+      margin-bottom: 80px;
+    }
+
+    .content-section h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #78dbff, #ff77c6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .content-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    .content-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 20px;
+    }
+
+    .demo-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 30px;
+      margin: 20px 0;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        flex-direction: row;
+        overflow-x: auto;
+        padding: 20px;
+      }
+
+      .sidebar-block {
+        min-width: 250px;
+        flex-shrink: 0;
+      }
+
+      .content {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      .content-section h1 {
+        font-size: 2.5rem;
+      }
+
+      .content-section h2 {
+        font-size: 2rem;
+      }
+    }
+
+    @keyframes slideInLeft {
+      from {
+        transform: translateX(-120%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .sidebar-block.animate {
+      animation: slideInLeft 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <div class="sidebar-block" data-delay="100">
+        <div class="block-icon">🏥</div>
+        <h3 class="block-title">Health Checkup</h3>
+        <p class="block-description">Comprehensive health monitoring and regular checkups for your beloved pets with advanced diagnostics.</p>
+        <a href="#health" class="block-link">Learn More</a>
+      </div>
+
+      <div class="sidebar-block" data-delay="200">
+        <div class="block-icon">🚨</div>
+        <h3 class="block-title">Emergency Pet Care</h3>
+        <p class="block-description">24/7 emergency care guide and immediate assistance for critical pet health situations.</p>
+        <a href="#emergency" class="block-link">Get Help</a>
+      </div>
+
+      <div class="sidebar-block" data-delay="300">
+        <div class="block-icon">✂️</div>
+        <h3 class="block-title">Grooming Tips</h3>
+        <p class="block-description">Professional grooming techniques and tips to keep your pet looking and feeling their absolute best.</p>
+        <a href="#grooming" class="block-link">View Tips</a>
+      </div>
+
+      <div class="sidebar-block" data-delay="400">
+        <div class="block-icon">🥘</div>
+        <h3 class="block-title">Pet Nutrition</h3>
+        <p class="block-description">Balanced diet plans and nutrition guides tailored for different pet types, ages, and health conditions.</p>
+        <a href="#nutrition" class="block-link">Explore</a>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="content-section">
+        <h1>Pet Parivvar Care Center</h1>
+        <div class="demo-card">
+          <p>Welcome to our comprehensive pet care platform. Our sticky sidebar provides quick access to essential pet care services while you browse through our extensive resources.</p>
+          <p>Scroll down to see how the sidebar remains fixed in position, providing constant access to important pet care information.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="health">
+        <h2>Health Checkup Services</h2>
+        <div class="demo-card">
+          <p>Regular health checkups are essential for maintaining your pet's wellbeing. Our comprehensive examination includes vital signs monitoring, dental health assessment, and preventive care recommendations.</p>
+          <p>We use state-of-the-art equipment to ensure accurate diagnostics and provide detailed health reports for your peace of mind.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="emergency">
+        <h2>Emergency Pet Care Guide</h2>
+        <div class="demo-card">
+          <p>When emergencies strike, every second counts. Our 24/7 emergency care guide provides step-by-step instructions for common pet emergencies and direct access to emergency veterinarians.</p>
+          <p>From poisoning incidents to trauma care, we're here to help you navigate critical situations with confidence and proper guidance.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="grooming">
+        <h2>Professional Grooming Tips</h2>
+        <div class="demo-card">
+          <p>Proper grooming is more than just aesthetics – it's essential for your pet's health and comfort. Learn professional techniques for brushing, bathing, nail trimming, and dental care.</p>
+          <p>Our expert groomers share insider tips to make grooming a pleasant and stress-free experience for both you and your beloved pet.</p>
+        </div>
+      </section>
+
+      <section class="content-section" id="nutrition">
+        <h2>Pet Nutrition Guidelines</h2>
+        <div class="demo-card">
+          <p>Nutrition plays a crucial role in your pet's overall health and longevity. Discover balanced diet plans, portion control guidelines, and special dietary considerations for different life stages.</p>
+          <p>From puppies to senior pets, we provide tailored nutrition advice to keep your furry friends healthy, active, and happy throughout their lives.</p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h2>Continue Scrolling</h2>
+        <div class="demo-card">
+          <p>Keep scrolling to experience the smooth sticky sidebar effect. Notice how the sidebar blocks remain perfectly positioned while the content flows naturally.</p>
+          <p>The hover effects and animations maintain their 60fps performance throughout your browsing experience, providing a seamless and engaging user interface.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    class StickyAnimatedSidebar {
+      constructor() {
+        this.blocks = document.querySelectorAll('.sidebar-block');
+        this.isAnimated = false;
+        this.init();
+      }
+
+      init() {
+        this.setupIntersectionObserver();
+        this.optimizePerformance();
+        this.setupSmoothScroll();
+      }
+
+      setupIntersectionObserver() {
+        const options = {
+          root: null,
+          rootMargin: '0px',
+          threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !this.isAnimated) {
+              this.animateBlocks();
+            }
+          });
+        }, options);
+
+        observer.observe(document.querySelector('.sidebar'));
+      }
+
+      animateBlocks() {
+        if (this.isAnimated) return;
+
+        this.blocks.forEach((block, index) => {
+          const delay = parseInt(block.dataset.delay) || (index * 100);
+          
+          setTimeout(() => {
+            requestAnimationFrame(() => {
+              block.classList.add('slide-in');
+            });
+          }, delay);
+        });
+
+        this.isAnimated = true;
+      }
+
+      optimizePerformance() {
+        let ticking = false;
+
+        const optimizeHover = () => {
+          this.blocks.forEach(block => {
+            if (block.matches(':hover')) {
+              block.style.willChange = 'transform, box-shadow';
+            } else {
+              block.style.willChange = 'auto';
+            }
+          });
+          ticking = false;
+        };
+
+        window.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(optimizeHover);
+            ticking = true;
+          }
+        }, { passive: true });
+
+        this.blocks.forEach(block => {
+          block.addEventListener('mouseenter', () => {
+            block.style.willChange = 'transform, box-shadow';
+          });
+
+          block.addEventListener('mouseleave', () => {
+            block.style.willChange = 'auto';
+          });
+        });
+      }
+
+      setupSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+              target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+              });
+            }
+          });
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      new StickyAnimatedSidebar();
+    });
+  </script>
+</body>
+</html>

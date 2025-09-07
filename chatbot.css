@@ -1,0 +1,105 @@
+.bot-toggle{position: fixed; right:22px; bottom:22px; z-index:60; border:none; border-radius:18px; padding:14px 16px; cursor:pointer; color:#ffffff; background:linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow:0 10px 30px rgba(0,0,0,.4); display:flex; align-items:center; gap:10px; font-weight:700; transition: all 0.3s ease;}
+.bot-toggle:hover{transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,.5), 0 0 20px rgba(30,144,255,.7);}
+
+.bot{position: fixed; right:22px; bottom:90px; width:min(380px, 92vw); height:520px; z-index:60; border-radius:18px; overflow:hidden; background:linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(22, 33, 62, 0.9)); border:1px solid var(--glass-border); box-shadow:0 8px 32px rgba(0, 0, 0, 0.3), 0 0 20px rgba(120, 219, 255, 0.1); display:none; flex-direction:column; animation: botEntrance 0.3s ease-out; backdrop-filter: blur(15px);}
+
+@keyframes botEntrance {
+  0% {opacity: 0; transform: translateY(20px) scale(0.9);}
+  100% {opacity: 1; transform: translateY(0) scale(1);}
+}
+
+.bot header{padding:12px 14px; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.01)); border-bottom:1px solid var(--border);}
+.bot .msgs{flex:1; overflow:auto; padding:14px; display:flex; flex-direction:column; gap:10px}
+.msg{max-width:80%; padding:10px 12px; border-radius:12px; border:1px solid var(--border); box-shadow:var(--shadow); animation: msgEntrance 0.3s ease-out;}
+
+@keyframes msgEntrance {
+  0% {opacity: 0; transform: translateY(10px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+.msg.user{align-self:flex-end; background:linear-gradient(135deg, rgba(30,144,255,.3), rgba(30,144,255,.15));}
+.msg.bot{align-self:flex-start; background:linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.01));}
+
+/* Typing indicator */
+.typing-indicator {
+  align-self: flex-start;
+  background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,.01));
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+.bot .input{display:flex; gap:8px; padding:10px; border-top:1px solid var(--border); position: relative;}
+.bot .input input{flex:1; padding:12px; border-radius:12px; border:1px solid var(--border); background:rgba(255,255,255,.2); color:var(--text); outline:none; transition: all 0.3s ease;}
+.bot .input input:focus{border-color: var(--accent); box-shadow: 0 0 10px rgba(30,144,255,.5);}
+.bot .input button{padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:linear-gradient(135deg,var(--accent),var(--accent2)); color:#ffffff; font-weight:700; cursor:pointer; transition: all 0.3s ease;}
+.bot .input button:hover{transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,.3), 0 0 10px rgba(30,144,255,.5);}
+
+/* Voice input button */
+.voice-btn {
+  position: absolute;
+  right: 60px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.voice-btn:hover {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(30,144,255,.7);
+}
+
+.voice-btn.listening {
+  color: #ff5555;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { text-shadow: 0 0 0 rgba(255,85,85,.7); }
+  70% { text-shadow: 0 0 10px rgba(255,85,85,.7); }
+  100% { text-shadow: 0 0 0 rgba(255,85,85,.7); }
+}
+
+/* Chat history button */
+.history-btn {
+  position: absolute;
+  right: 90px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.history-btn:hover {
+  color: var(--accent);
+  text-shadow: 0 0 10px rgba(30,144,255,.7);
+}

@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pet Parivvar – Home</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="layout.css">
+  <link rel="stylesheet" href="components.css">
+  <link rel="stylesheet" href="chatbot.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/super-scroll-animations.css">
+  <link rel="stylesheet" href="css/insane-animations.css">
+  <link rel="stylesheet" href="css/hyper-realistic-animations.css">
+  <link rel="stylesheet" href="css/particle-physics.css">
+  <link rel="stylesheet" href="css/3d-morphing-background.css">
+  <link rel="stylesheet" href="css/ultra-animations.css">
+  <link rel="stylesheet" href="css/slide-in-animations.css">
+  <link rel="stylesheet" href="preloader.css">
+  <link rel="stylesheet" href="scroll-frames.css">
+  <link rel="stylesheet" href="new-sections.css">
+  <link rel="stylesheet" href="advanced-features.css">
+  
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#78dbff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pet Parivvar">
+  <link rel="apple-touch-icon" href="icon-192x192.png">
+  
+  <!-- Botpress Webchat -->
+  <script src="https://cdn.botpress.cloud/webchat/v3.2/inject.js"></script>
+  <style>
+    #webchat .bpWebchat {
+      position: unset;
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      max-width: 100%;
+    }
+    #webchat .bpFab {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Futuristic Preloader -->
+  <div id="preloader">
+    <!-- Original Loading UI (appears first for 0.3s) -->
+    <div class="loader-box">
+      <div class="loader-circle">
+        <div class="spin-element" style="top: 10px; left: 50%;"></div>
+        <div class="spin-element" style="top: 50%; right: 10px;"></div>
+        <div class="spin-element" style="bottom: 10px; left: 50%;"></div>
+        <div class="spin-element" style="top: 50%; left: 10px;"></div>
+      </div>
+      <h2>Initializing Pet Parivvar...</h2>
+      <div class="progress-bar"><span></span></div>
+      <p class="loading-text">Loading modules...</p>
+      <p class="ai-status" style="color: var(--accent); margin-top: 8px; font-size: 0.9rem;">Booting AI Knowledge Base...</p>
+    </div>
+    
+    <!-- Pet Image Animation (emerges from center after 0.3s) -->
+    <div class="pet-image-container">
+      <div class="pet-image" role="img" aria-label="A cute pet looking at the screen."></div>
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html"><div class="logo">🐾</div><div>Pet Parivvar</div></a>
+      <div class="nav-links">
+        <a href="pharmacy.html">Pharmacy</a>
+        <a href="grooming.html">Grooming & Accessories</a>
+        <a href="toys.html">Toys</a>
+        <a href="consult.html">Consult a Doctor</a>
+        <a href="about.html">About Us</a>
+        <a class="tag" href="login.html">Login</a>
+        <a class="tag" href="signup.html">Sign Up</a>
+      </div>
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu">
+    <div class="mobile-menu-header">
+      <a class="brand" href="index.html"><div class="logo">🐾</div><div>Pet Parivvar</div></a>
+      <button class="mobile-menu-close">✕</button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="pharmacy.html">Pharmacy</a>
+      <a href="grooming.html">Grooming & Accessories</a>
+      <a href="toys.html">Toys</a>
+      <a href="consult.html">Consult a Doctor</a>
+      <a href="about.html">About Us</a>
+      <a class="tag" href="login.html">Login</a>
+      <a class="tag" href="signup.html">Sign Up</a>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <h1>Futuristic pet care for happy tails</h1>
+      <p>Shop pharmacy, accessories & toys. Book secure doctor consults without sharing contacts.</p>
+      <div style="display:flex; gap:10px; margin-top:6px">
+        <a class="btn" href="consult.html">Consult a Doctor</a>
+        <a class="btn ghost" href="pharmacy.html">Explore Pharmacy</a>
+      </div>
+    </section>
+
+    <!-- Pet Services Carousel Section -->
+    <section id="pet-carousel" style="padding:80px 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); position: relative; overflow: hidden;">
+      <div style="text-align: center; margin-bottom: 60px;">
+        <h2 style="font-size: 2.5rem; font-weight: 700; color: #1e293b; margin-bottom: 16px; text-shadow: 0 2px 4px rgba(0,0,0,0.1);">Our Premium Pet Services</h2>
+        <p style="font-size: 1.2rem; color: #64748b; max-width: 600px; margin: 0 auto;">Discover our comprehensive range of professional pet care services designed for your furry family members</p>
+      </div>
+      
+      <div class="carousel-wrapper">
+        <div class="carousel" id="carousel"></div>
+      </div>
+      
+      <!-- Detail Popup -->
+      <div class="detail-view" id="detailView">
+        <button class="close-btn" onclick="closeDetail()">×</button>
+        <div class="detail-content">
+          <img id="detailImage" src="" alt="">
+          <div class="detail-text">
+            <h2 id="detailTitle"></h2>
+            <p id="detailInfo"></p>
+            <div class="detail-features" id="detailFeatures"></div>
+            <button class="book-service-btn" onclick="bookService()">Book This Service</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Background decorative elements -->
+      <div class="bg-decoration"></div>
+    </section>
+
+    <!-- Animated Pet Scene -->
+    <section class="pet-scene-container scroll-animate">
+      <div class="pet-scene">
+        <div class="pet-character cat-character"></div>
+        <div class="pet-character dog-character"></div>
+        <div class="toy ball-toy"></div>
+        <div class="toy bone-toy"></div>
+      </div>
+    </section>
+
+    <!-- 3D Modular Cards -->
+    <section class="grid scroll-reveal tilt-on-scroll" id="cards">
+      <article class="card magnetic-element glow-on-scroll ripple-container">
+        <span class="pill">Real-time</span>
+        <div class="art float"></div>
+        <h3>Consult a Doctor</h3>
+        <p>Peer-to-peer video consults without sharing phone numbers.</p>
+      </article>
+      <article class="card large magnetic-element glow-on-scroll ripple-container">
+        <span class="pill">Deals</span>
+        <div class="art float"></div>
+        <h3>Pharmacy</h3>
+        <p>Verified meds. Same-day delivery in select areas.</p>
+      </article>
+      <article class="card magnetic-element glow-on-scroll ripple-container">
+        <span class="pill">New</span>
+        <div class="art float"></div>
+        <h3>Grooming & Accessories</h3>
+        <p>Clean, comfy and stylish gear your pet will love.</p>
+      </article>
+    </section>
+
+    <!-- Before/After Zipper -->
+    <section style="margin-top:24px">
+      <h2>Before/After Grooming</h2>
+      <div class="zipper" id="zipper">
+        <div class="left"></div>
+        <div class="right"></div>
+        <div class="handle"><div class="pull"></div></div>
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before/after" />
+        <div class="label">Slide to compare ↔</div>
+      </div>
+    </section>
+
+    <!-- Revolving Product View -->
+    <section style="margin-top:24px">
+      <h2>Featured Products</h2>
+      <p style="color:var(--muted); margin-top:4px">Auto-rotating product showcase</p>
+      <div class="ring-wrap">
+        <div class="ring" id="ring">
+          <div class="panel" style="transform: rotateY(0deg) translateZ(380px);">
+            <div class="thumb" style="background-image:url('https://picsum.photos/400/240?random=1')" role="img" aria-label="Laser Teaser"></div>
+            <div class="meta">Laser Teaser</div>
+          </div>
+          <div class="panel" style="transform: rotateY(60deg) translateZ(380px);">
+            <div class="thumb" style="background-image:url('https://picsum.photos/400/240?random=2')" role="img" aria-label="Chew Bone"></div>
+            <div class="meta">Chew Bone</div>
+          </div>
+          <div class="panel" style="transform: rotateY(120deg) translateZ(380px);">
+            <div class="thumb" style="background-image:url('https://picsum.photos/400/240?random=3')" role="img" aria-label="Plush Mouse"></div>
+            <div class="meta">Plush Mouse</div>
+          </div>
+          <div class="panel" style="transform: rotateY(180deg) translateZ(380px);">
+            <div class="thumb" style="background-image:url('https://picsum.photos/400/240?random=4')" role="img" aria-label="Fetch Ball"></div>
+            <div class="meta">Fetch Ball</div>
+          </div>
+          <div class="panel" style="transform: rotateY(240deg) translateZ(380px);">
+            <div class="thumb" style="background-image:url('https://picsum.photos/400/240?random=5')" role="img" aria-label="Feather Wand"></div>
+            <div class="meta">Feather Wand</div>
+          </div>
+          <div class="panel" style="transform: rotateY(300deg) translateZ(380px);">
+            <div class="thumb" style="background-image:url('https://picsum.photos/400/240?random=6')" role="img" aria-label="Scratching Post"></div>
+            <div class="meta">Scratching Post</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Latest Products -->
+    <section style="margin-top:24px">
+      <h2>Latest Products</h2>
+      <p style="color:var(--muted); margin-top:4px">Fresh arrivals with zippy animations.</p>
+      <div class="products-row" id="latestRow"></div>
+    </section>
+
+    <!-- Pet Care Services -->
+    <section style="margin-top:40px">
+      <h2>🏥 Professional Pet Care Services</h2>
+      <p style="color:var(--muted); margin-top:4px">Comprehensive care for your furry family members</p>
+      <div class="services-grid">
+        <div class="option from-left">
+          <div class="service-card">
+            <div class="service-icon">🩺</div>
+            <h3>Health Checkups</h3>
+            <p>Regular health monitoring and preventive care for optimal pet wellness.</p>
+            <div class="service-features">
+              <span class="feature">✓ Full body examination</span>
+              <span class="feature">✓ Vaccination updates</span>
+              <span class="feature">✓ Health reports</span>
+            </div>
+            <button class="btn">Book Checkup</button>
+          </div>
+        </div>
+        <div class="option from-right">
+          <div class="service-card">
+            <div class="service-icon">✂️</div>
+            <h3>Professional Grooming</h3>
+            <p>Expert grooming services to keep your pet looking and feeling their best.</p>
+            <div class="service-features">
+              <span class="feature">✓ Nail trimming</span>
+              <span class="feature">✓ Fur styling</span>
+              <span class="feature">✓ Spa treatments</span>
+            </div>
+            <button class="btn">Schedule Grooming</button>
+          </div>
+        </div>
+        <div class="option from-left">
+          <div class="service-card">
+            <div class="service-icon">🏠</div>
+            <h3>Pet Boarding</h3>
+            <p>Safe and comfortable boarding facilities when you're away from home.</p>
+            <div class="service-features">
+              <span class="feature">✓ 24/7 supervision</span>
+              <span class="feature">✓ Play activities</span>
+              <span class="feature">✓ Daily updates</span>
+            </div>
+            <button class="btn">Reserve Spot</button>
+          </div>
+        </div>
+        <div class="option from-right">
+          <div class="service-card">
+            <div class="service-icon">🎓</div>
+            <h3>Training Programs</h3>
+            <p>Professional training to help your pet develop good behaviors and skills.</p>
+            <div class="service-features">
+              <span class="feature">✓ Basic obedience</span>
+              <span class="feature">✓ Behavioral correction</span>
+              <span class="feature">✓ Advanced tricks</span>
+            </div>
+            <button class="btn">Start Training</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pet Nutrition Guide -->
+    <section style="margin-top:40px">
+      <h2>🥘 Nutrition & Diet Plans</h2>
+      <p style="color:var(--muted); margin-top:4px">Customized nutrition plans for different pet types and ages</p>
+      <div class="nutrition-tabs">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="puppies">🐶 Puppies</button>
+          <button class="tab-btn" data-tab="adult-dogs">🐕 Adult Dogs</button>
+          <button class="tab-btn" data-tab="kittens">🐱 Kittens</button>
+          <button class="tab-btn" data-tab="adult-cats">🐈 Adult Cats</button>
+          <button class="tab-btn" data-tab="senior">👴 Senior Pets</button>
+        </div>
+        <div class="tab-content">
+          <div class="tab-panel active" id="puppies">
+            <div class="nutrition-card">
+              <h3>Puppy Nutrition (0-12 months)</h3>
+              <div class="nutrition-grid">
+                <div class="nutrition-item">
+                  <span class="nutrition-icon">🥩</span>
+                  <div>
+                    <h4>High-Quality Protein</h4>
+                    <p>22-32% protein for muscle development</p>
+                  </div>
+                </div>
+                <div class="nutrition-item">
+                  <span class="nutrition-icon">🌾</span>
+                  <div>
+                    <h4>Healthy Carbs</h4>
+                    <p>Rice, sweet potato for energy</p>
+                  </div>
+                </div>
+                <div class="nutrition-item">
+                  <span class="nutrition-icon">🥛</span>
+                  <div>
+                    <h4>Calcium & Phosphorus</h4>
+                    <p>For strong bones and teeth</p>
+                  </div>
+                </div>
+                <div class="nutrition-item">
+                  <span class="nutrition-icon">🐟</span>
+                  <div>
+                    <h4>Omega-3 Fatty Acids</h4>
+                    <p>Brain and eye development</p>
+                  </div>
+                </div>
+              </div>
+              <button class="btn">Get Puppy Diet Plan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pet Emergency Guide -->
+    <section style="margin-top:40px">
+      <h2>🚨 Emergency Pet Care Guide</h2>
+      <p style="color:var(--muted); margin-top:4px">Quick reference for common pet emergencies</p>
+      <div class="emergency-grid">
+        <div class="option from-left">
+          <div class="emergency-card urgent">
+            <div class="emergency-header">
+              <span class="emergency-icon">🆘</span>
+              <h3>Immediate Emergency</h3>
+            </div>
+            <ul class="emergency-list">
+              <li>Difficulty breathing</li>
+              <li>Unconsciousness</li>
+              <li>Severe bleeding</li>
+              <li>Suspected poisoning</li>
+              <li>Seizures</li>
+            </ul>
+            <button class="btn emergency-btn">Call Emergency Vet</button>
+          </div>
+        </div>
+        <div class="option from-right">
+          <div class="emergency-card warning">
+            <div class="emergency-header">
+              <span class="emergency-icon">⚠️</span>
+              <h3>Urgent Care Needed</h3>
+            </div>
+            <ul class="emergency-list">
+              <li>Vomiting repeatedly</li>
+              <li>Not eating for 24+ hours</li>
+              <li>Limping or pain</li>
+              <li>Eye injuries</li>
+              <li>Diarrhea with blood</li>
+            </ul>
+            <button class="btn"><a href="https://petparibhar.whereby.com/pet-consultec02cdc1a-cf54-4905-aa43-e5ba0f20f91a" target="_blank">Schedule Urgent Visit</a>
+</button>
+          </div>
+        </div>
+        <div class="option from-left">
+          <div class="emergency-card info">
+            <div class="emergency-header">
+              <span class="emergency-icon">ℹ️</span>
+              <h3>Monitor & Call</h3>
+            </div>
+            <ul class="emergency-list">
+              <li>Mild vomiting</li>
+              <li>Slight lethargy</li>
+              <li>Minor cuts</li>
+              <li>Mild diarrhea</li>
+              <li>Excessive scratching</li>
+            </ul>
+            <button class="btn ghost">Consult Online</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pet Wellness Tips -->
+    <section style="margin-top:40px">
+      <h2>💡 Daily Pet Wellness Tips</h2>
+      <p style="color:var(--muted); margin-top:4px">Simple tips to keep your pet healthy and happy</p>
+      <div class="tips-carousel">
+        <div class="tip-card active">
+          <div class="tip-number">01</div>
+          <h3>Daily Exercise</h3>
+          <p>Ensure your pet gets adequate physical activity based on their breed and age. Dogs need 30 minutes to 2 hours daily, while cats benefit from 10-15 minutes of active play.</p>
+          <div class="tip-tags">
+            <span class="tip-tag">Exercise</span>
+            <span class="tip-tag">Health</span>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">02</div>
+          <h3>Fresh Water Always</h3>
+          <p>Keep fresh, clean water available at all times. Change the water daily and clean the bowl regularly to prevent bacteria buildup.</p>
+          <div class="tip-tags">
+            <span class="tip-tag">Hydration</span>
+            <span class="tip-tag">Basic Care</span>
+          </div>
+        </div>
+        <div class="tip-card">
+          <div class="tip-number">03</div>
+          <h3>Regular Grooming</h3>
+          <p>Brush your pet regularly to prevent matting and reduce shedding. This also helps you check for any skin issues or parasites early.</p>
+          <div class="tip-tags">
+            <span class="tip-tag">Grooming</span>
+            <span class="tip-tag">Prevention</span>
+          </div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn prev">←</button>
+        <div class="carousel-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+        <button class="carousel-btn next">→</button>
+      </div>
+    </section>
+
+    <!-- Pet Community -->
+    <section style="margin-top:40px">
+      <h2>🤝 Pet Community</h2>
+      <p style="color:var(--muted); margin-top:4px">Connect with other pet owners and share experiences</p>
+      <div class="community-features">
+        <div class="option from-right">
+          <div class="community-card">
+            <div class="community-icon">📸</div>
+            <h3>Photo Contests</h3>
+            <p>Share your pet's cutest moments and win amazing prizes!</p>
+            <div class="contest-info">
+              <span class="contest-prize">🏆 Monthly Prize: $500 Pet Store Credit</span>
+              <span class="contest-entries">📊 1,247 entries this month</span>
+            </div>
+            <button class="btn">Enter Contest</button>
+          </div>
+        </div>
+        <div class="option from-left">
+          <div class="community-card">
+            <div class="community-icon">💬</div>
+            <h3>Pet Forums</h3>
+            <p>Ask questions, share tips, and connect with fellow pet lovers.</p>
+            <div class="forum-stats">
+              <span class="forum-stat">👥 15,432 members</span>
+              <span class="forum-stat">💭 2,156 discussions</span>
+            </div>
+            <button class="btn">Join Forums</button>
+          </div>
+        </div>
+        <div class="option from-right">
+          <div class="community-card">
+            <div class="community-icon">📅</div>
+            <h3>Local Events</h3>
+            <p>Find pet-friendly events and meetups in your area.</p>
+            <div class="event-preview">
+              <span class="next-event">🎪 Next: Dog Park Meetup - Saturday 2PM</span>
+              <span class="event-location">📍 Central Park, Downtown</span>
+            </div>
+            <button class="btn">View Events</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> Pet Parivvar</footer>
+
+  <!-- Botpress AI Chatbot -->
+  <div id="webchat" style="width: 500px; height: 500px;"></div>
+
+  <script>
+  window.addEventListener('load', function(){
+    let preloader = document.getElementById("preloader");
+    // Total: 0.3s loading text + 1.8s pet animation = 2.1s, then fade starts
+    setTimeout(() => {
+      preloader.style.opacity = "0";
+      // Show website 0.3s after fade starts (middle of logo disappearing)
+      setTimeout(() => {
+        preloader.style.visibility = "hidden";
+      }, 300); // website appears in middle of fade
+    }, 2100); // start fade at 2.1s (0.3s + 1.8s)
+  });
+  </script>
+  
+  <script src="app.js"></script>
+  <script src="pet-care-knowledge.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="js/scroll-frames.js"></script>
+  <script src="js/super-scroll-animations.js"></script>
+  <script src="js/insane-animations.js"></script>
+  <script src="js/hyper-realistic-animations.js"></script>
+  <script src="js/particle-physics.js"></script>
+  <script src="js/3d-morphing-background.js"></script>
+  <script src="js/ultra-animations.js"></script>
+  <script src="js/slide-in-animations.js"></script>
+  <script src="js/new-sections.js"></script>
+  
+  <!-- Advanced Features -->
+  <script src="advanced-ai-health.js"></script>
+  <script src="ar-vr-commerce.js"></script>
+  <script src="telemedicine-platform.js"></script>
+  <script src="blockchain-health-records.js"></script>
+  <script src="pwa-system.js"></script>
+  
+  <!-- Botpress Initialization -->
+  <script>
+    window.botpress.on("webchat:ready", () => {
+      window.botpress.open();
+    });
+    
+    window.botpress.init({
+      "botId": "358a735f-f301-40ef-9c83-bc8287f75985",
+      "configuration": {
+        "version": "v2",
+        "botName": "Brand Assistant",
+        "botDescription": "I can help you with your brand-related questions and provide information about our services.",
+        "website": {},
+        "email": {},
+        "phone": {},
+        "termsOfService": {},
+        "privacyPolicy": {},
+        "color": "#3276EA",
+        "variant": "solid",
+        "headerVariant": "glass",
+        "themeMode": "light",
+        "fontFamily": "inter",
+        "radius": 4,
+        "feedbackEnabled": true,
+        "footer": "[⚡ by Botpress](https://botpress.com/?from=webchat)"
+      },
+      "clientId": "0b02cd59-6995-4598-a586-8ae46d873e0b",
+      "selector": "#webchat"
+    });
+  </script>
+<!-- 3D Carousel Styles and Script -->
+  <style>
+    /* 3D Carousel Styles */
+    .carousel-wrapper {
+      width: 100%;
+      max-width: 1200px;
+      height: 500px;
+      margin: auto;
+      perspective: 1600px;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .carousel {
+      width: 280px;
+      height: 420px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: carouselGlow 4s ease-in-out infinite alternate;
+    }
+
+    @keyframes carouselGlow {
+      0% { filter: drop-shadow(0 0 20px rgba(120, 219, 255, 0.3)); }
+      100% { filter: drop-shadow(0 0 30px rgba(255, 119, 198, 0.4)); }
+    }
+
+    .card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+      box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.2),
+        0 5px 15px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+      will-change: transform, opacity;
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02) !important;
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        0 10px 25px rgba(120, 219, 255, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 60%;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover img {
+      transform: scale(1.05);
+    }
+
+    .overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 41, 59, 0.95) 0%,
+        rgba(30, 41, 59, 0.8) 50%,
+        transparent 100%
+      );
+      color: #fff;
+      padding: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .overlay h2 {
+      margin: 0 0 8px 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .overlay p {
+      font-size: 0.9rem;
+      margin: 0;
+      opacity: 0.9;
+      line-height: 1.4;
+    }
+
+    /* Service Icons */
+    .service-icon {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 50px;
+      height: 50px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Detail Popup */
+    .detail-view {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .detail-content {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      border-radius: 24px;
+      width: 90%;
+      max-width: 700px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        0 0 100px rgba(120, 219, 255, 0.2);
+      animation: slideIn 0.4s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .detail-content img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .detail-text {
+      padding: 30px;
+    }
+
+    .detail-text h2 {
+      margin: 0 0 15px 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .detail-text p {
+      font-size: 1.1rem;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .detail-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 25px 0;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background: rgba(120, 219, 255, 0.1);
+      border-radius: 12px;
+      border: 1px solid rgba(120, 219, 255, 0.2);
+    }
+
+    .feature-item::before {
+      content: "✓";
+      color: #10b981;
+      font-weight: bold;
+      margin-right: 10px;
+      font-size: 1.2rem;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: rgba(0, 0, 0, 0.7);
+      border: none;
+      border-radius: 50%;
+      width: 45px;
+      height: 45px;
+      font-size: 24px;
+      color: #fff;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .close-btn:hover {
+      background: rgba(239, 68, 68, 0.8);
+      transform: scale(1.1);
+    }
+
+    .book-service-btn {
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+      margin-top: 20px;
+    }
+
+    .book-service-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+    }
+
+    /* Background decoration */
+    .bg-decoration {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(120, 219, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255, 119, 198, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .carousel-wrapper {
+        height: 400px;
+        perspective: 1200px;
+      }
+
+      .carousel {
+        width: 240px;
+        height: 360px;
+      }
+
+      .card {
+        border-radius: 16px;
+      }
+
+      .overlay {
+        padding: 15px;
+      }
+
+      .overlay h2 {
+        font-size: 1.2rem;
+      }
+
+      .overlay p {
+        font-size: 0.8rem;
+      }
+
+      .detail-content {
+        width: 95%;
+        margin: 20px;
+      }
+
+      .detail-text {
+        padding: 20px;
+      }
+
+      .detail-text h2 {
+        font-size: 1.6rem;
+      }
+
+      .detail-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .carousel-wrapper {
+        height: 350px;
+      }
+
+      .carousel {
+        width: 200px;
+        height: 300px;
+      }
+
+      #pet-carousel {
+        padding: 60px 0 !important;
+      }
+
+      #pet-carousel h2 {
+        font-size: 2rem !important;
+      }
+
+      #pet-carousel p {
+        font-size: 1rem !important;
+      }
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      .carousel {
+        animation: none;
+      }
+
+      .card {
+        transition: none;
+      }
+
+      .detail-view {
+        animation: none;
+      }
+
+      .detail-content {
+        animation: none;
+      }
+    }
+  </style>
+
+  <script>
+    // Enhanced 3D Carousel Script
+    const petServices = [
+      {
+        id: 1,
+        title: "Pet Grooming",
+        icon: "✂️",
+        image: "https://images.unsplash.com/photo-1560807707-8cc77767d783?w=400&h=300&fit=crop&crop=center",
+        info: "Professional grooming services including bathing, nail trimming, hair cutting, and spa treatments for dogs and cats.",
+        features: [
+          "Full service bathing & drying",
+          "Professional nail trimming",
+          "Breed-specific styling",
+          "Flea & tick treatments",
+          "Aromatherapy spa options"
+        ]
+      },
+      {
+        id: 2,
+        title: "Vet Consultation",
+        icon: "🩺",
+        image: "https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&h=300&fit=crop&crop=center",
+        info: "Expert veterinary consultations available both online and in-person with certified veterinarians.",
+        features: [
+          "24/7 online consultations",
+          "In-person examinations",
+          "Health checkup packages",
+          "Vaccination schedules",
+          "Emergency care services"
+        ]
+      },
+      {
+        id: 3,
+        title: "Pet Pharmacy",
+        icon: "💊",
+        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=300&fit=crop&crop=center",
+        info: "Complete pharmacy services with prescription medications, supplements, and health products for pets.",
+        features: [
+          "Prescription medications",
+          "Nutritional supplements",
+          "Preventive treatments",
+          "Same-day delivery",
+          "Medication reminders"
+        ]
+      },
+      {
+        id: 4,
+        title: "Toys & Accessories",
+        icon: "🎾",
+        image: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=400&h=300&fit=crop&crop=center",
+        info: "Wide selection of toys, accessories, and essentials to keep your pets happy and entertained.",
+        features: [
+          "Interactive puzzle toys",
+          "Comfort accessories",
+          "Training equipment",
+          "Feeding solutions",
+          "Travel accessories"
+        ]
+      },
+      {
+        id: 5,
+        title: "Pet Training",
+        icon: "🎓",
+        image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop&crop=center",
+        info: "Professional training programs for obedience, behavior modification, and specialized skills.",
+        features: [
+          "Basic obedience training",
+          "Behavioral correction",
+          "Puppy socialization",
+          "Advanced trick training",
+          "One-on-one sessions"
+        ]
+      }
+    ];
+
+    const carousel = document.getElementById("carousel");
+    let currentIndex = 0;
+    let rotationInterval;
+
+    function renderCards() {
+      carousel.innerHTML = "";
+      petServices.forEach((service, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="service-icon">${service.icon}</div>
+          <img src="${service.image}" alt="${service.title}" loading="lazy">
+          <div class="overlay">
+            <h2>${service.title}</h2>
+            <p>${service.info}</p>
+          </div>
+        `;
+        card.addEventListener("click", () => openDetail(service));
+        carousel.appendChild(card);
+      });
+      updateCards();
+    }
+
+    function updateCards() {
+      const cards = document.querySelectorAll(".card");
+      cards.forEach((card, i) => {
+        const offset = i - currentIndex;
+        const angle = offset * 25;
+        const x = offset * 220;
+        const z = Math.abs(offset) * -180;
+        const scale = i === currentIndex ? 1.15 : 0.85;
+        const opacity = i === currentIndex ? 1 : 0.7;
+
+        card.style.transform = `translateX(${x}px) translateZ(${z}px) rotateY(${angle}deg) scale(${scale})`;
+        card.style.zIndex = 100 - Math.abs(offset);
+        card.style.opacity = opacity;
+      });
+    }
+
+    function rotateCards() {
+      currentIndex = (currentIndex + 1) % petServices.length;
+      updateCards();
+    }
+
+    function startRotation() {
+      rotationInterval = setInterval(rotateCards, 3000);
+    }
+
+    function stopRotation() {
+      clearInterval(rotationInterval);
+    }
+
+    function openDetail(service) {
+      stopRotation();
+      
+      document.getElementById("detailImage").src = service.image;
+      document.getElementById("detailTitle").textContent = service.title;
+      document.getElementById("detailInfo").textContent = service.info;
+      
+      const featuresContainer = document.getElementById("detailFeatures");
+      featuresContainer.innerHTML = service.features
+        .map(feature => `<div class="feature-item">${feature}</div>`)
+        .join("");
+      
+      document.getElementById("detailView").style.display = "flex";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetail() {
+      document.getElementById("detailView").style.display = "none";
+      document.body.style.overflow = "auto";
+      startRotation();
+    }
+
+    function bookService() {
+      const serviceName = document.getElementById("detailTitle").textContent;
+      alert(`Booking ${serviceName}! This would redirect to the booking system.`);
+      closeDetail();
+    }
+
+    // Initialize carousel
+    document.addEventListener("DOMContentLoaded", function() {
+      // Wait for other scripts to load first
+      setTimeout(() => {
+        renderCards();
+        startRotation();
+
+        // Pause rotation on hover
+        const carouselElement = document.getElementById("carousel");
+        if (carouselElement) {
+          carouselElement.addEventListener("mouseenter", stopRotation);
+          carouselElement.addEventListener("mouseleave", startRotation);
+        }
+
+        // Handle visibility change
+        document.addEventListener("visibilitychange", function() {
+          if (document.hidden) {
+            stopRotation();
+          } else {
+            startRotation();
+          }
+        });
+
+        // Keyboard navigation
+        document.addEventListener("keydown", function(e) {
+          if (document.getElementById("detailView").style.display === "flex") {
+            if (e.key === "Escape") {
+              closeDetail();
+            }
+          }
+        });
+
+        // Close popup when clicking outside
+        const detailView = document.getElementById("detailView");
+        if (detailView) {
+          detailView.addEventListener("click", function(e) {
+            if (e.target === this) {
+              closeDetail();
+            }
+          });
+        }
+      }, 100);
+    });
+
+    // Make functions globally available
+    window.closeDetail = closeDetail;
+    window.bookService = bookService;
+  </script>
+</body>
+</html>
